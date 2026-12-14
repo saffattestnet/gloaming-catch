@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gloaming Catch — a dusk fishing game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800"
+    aria-label="The Gloaming Catch: cast a line at dusk, hook the bite, and reel each fish in without snapping the line"></canvas>
+
+  <header id="hud" aria-label="Day status">
+    <div class="brand">🌅 The Gloaming Catch</div>
+    <div class="chips">
+      <span class="chip" id="chip-day">Day 1</span>
+      <span class="chip" id="chip-spot">Mirror Lake</span>
+      <span class="chip" id="chip-casts">🎣 10 casts</span>
+      <span class="chip" id="chip-coins">🪙 0</span>
+      <span class="chip" id="chip-quota">Quota 0 / 120</span>
+      <span class="chip" id="chip-caught">🐟 0 caught</span>
+      <span class="chip" id="chip-score">Score 0</span>
+    </div>
+  </header>
+
+  <section id="panel" aria-label="Catch log and shop">
+    <nav id="tabs">
+      <button type="button" data-tab="log" class="tab active">📖 Catch Log</button>
+      <button type="button" data-tab="shop" class="tab">🛒 Tackle Shop</button>
+      <button type="button" data-tab="help" class="tab">❓ How to Fish</button>
+    </nav>
+    <div id="tab-body"></div>
+  </section>
+
+  <div id="prompt" role="status" aria-live="polite"></div>
+
+  <footer id="bar">
+    <div id="bar-left">
+      <button type="button" id="btn-action" class="primary">▶ Start Day 1</button>
+      <button type="button" id="btn-shop">🛒 Shop <kbd>S</kbd></button>
+      <button type="button" id="btn-log">📖 Log <kbd>L</kbd></button>
+      <button type="button" id="btn-spot">🗺 Spot <kbd>Tab</kbd></button>
+    </div>
+    <div id="bar-right">
+      <span id="keys">←/→ aim · hold <kbd>Space</kbd> charge &amp; reel · <kbd>A</kbd>/<kbd>D</kbd> brace · <kbd>M</kbd> mute</span>
+      <button type="button" id="btn-mute" aria-label="Toggle sound">🔊</button>
+    </div>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card"></div>
+  </div>
+  <p id="sr-status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

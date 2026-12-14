@@ -1,0 +1,136 @@
+/* The Gloaming Catch — dusk glass panels over a painted lake. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #141a33; color: #f6ecd9;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+#stage { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16,18,44,.78), rgba(16,18,44,0));
+}
+.brand { font-size: 24px; font-weight: 700; letter-spacing: .4px; text-shadow: 0 2px 10px rgba(0,0,0,.6); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.chip {
+  background: rgba(24,26,58,.72); border: 1px solid rgba(255,214,150,.35);
+  border-radius: 999px; padding: 4px 11px; font-size: 14.5px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.chip.met { border-color: #8fe3a8; color: #c9ffd8; }
+
+#panel {
+  position: absolute; top: 64px; right: 14px; z-index: 6; width: 330px; max-height: calc(100% - 150px);
+  display: flex; flex-direction: column;
+  background: rgba(20,22,52,.86); border: 1px solid rgba(255,214,150,.4); border-radius: 16px;
+  box-shadow: 0 14px 44px rgba(0,0,0,.5); backdrop-filter: blur(6px); overflow: hidden;
+}
+#panel[hidden] { display: none; }
+#tabs { display: flex; }
+.tab {
+  flex: 1; padding: 10px 4px; font: inherit; font-size: 13.5px; cursor: pointer;
+  background: rgba(255,255,255,.05); color: #d9c9a8; border: 0; border-bottom: 2px solid transparent;
+}
+.tab.active { background: rgba(255,190,110,.16); color: #ffe9c4; border-bottom-color: #ffb45e; }
+#tab-body { padding: 12px 14px; overflow-y: auto; font-size: 14.5px; line-height: 1.45; }
+#tab-body h3 { margin: 2px 0 8px; font-size: 16px; color: #ffd9a0; }
+#tab-body .sub { color: #cbbd9d; font-size: 13px; margin: 0 0 10px; }
+
+.almanac { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.species {
+  border: 1px solid rgba(255,255,255,.13); border-radius: 10px; padding: 7px 9px;
+  background: rgba(255,255,255,.045);
+}
+.species .name { font-weight: 700; font-size: 13.5px; }
+.species .meta { font-size: 12px; color: #cbbd9d; }
+.species.unknown { opacity: .48; }
+.rarity { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+.r-common { color: #b9d6c5; } .r-uncommon { color: #8fd0ff; }
+.r-rare { color: #c9a7ff; } .r-epic { color: #ffb45e; } .r-legendary { color: #ffe066; }
+
+.history { margin: 10px 0 0; padding: 0; list-style: none; }
+.history li { padding: 5px 0; border-top: 1px dashed rgba(255,255,255,.14); font-size: 13.5px; }
+.history .coins { float: right; color: #ffd97a; }
+
+.shop-item {
+  display: flex; gap: 10px; align-items: center; width: 100%; text-align: left;
+  margin: 0 0 9px; padding: 10px 11px; font: inherit; color: inherit; cursor: pointer;
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,214,150,.3); border-radius: 12px;
+}
+.shop-item:hover:not(:disabled) { background: rgba(255,190,110,.16); }
+.shop-item:disabled { opacity: .45; cursor: default; }
+.shop-item .icon { font-size: 26px; }
+.shop-item .grow { flex: 1; }
+.shop-item .name { font-weight: 700; }
+.shop-item .desc { font-size: 12.5px; color: #cbbd9d; }
+.shop-item .pips { letter-spacing: 2px; color: #ffb45e; font-size: 12px; }
+.shop-item .price { color: #ffd97a; font-weight: 700; white-space: nowrap; }
+
+#tab-body ol, #tab-body ul { margin: 6px 0 10px; padding-left: 20px; }
+#tab-body li { margin: 4px 0; }
+kbd {
+  font-family: inherit; font-size: .86em; background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.3); border-bottom-width: 2px;
+  border-radius: 5px; padding: 0 5px;
+}
+
+#prompt {
+  position: absolute; left: 42%; bottom: 158px; transform: translateX(-50%); z-index: 5;
+  max-width: 62%; text-align: center; pointer-events: none;
+  font-size: 21px; font-weight: 700; color: #fff3da;
+  text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 22px rgba(255,160,60,.45);
+}
+#prompt .small { display: block; font-size: 14.5px; font-weight: 400; color: #ffe2b8; margin-top: 3px; }
+
+#bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(0deg, rgba(13,15,40,.88), rgba(13,15,40,0));
+}
+#bar-left, #bar-right { display: flex; align-items: center; gap: 8px; }
+#bar button {
+  font: inherit; font-size: 15px; cursor: pointer; color: #f6ecd9;
+  background: rgba(28,30,66,.85); border: 1px solid rgba(255,214,150,.45);
+  border-radius: 999px; padding: 8px 16px; box-shadow: 0 3px 12px rgba(0,0,0,.4);
+}
+#bar button:hover { background: rgba(64,52,96,.92); }
+#bar button.primary {
+  background: linear-gradient(180deg, #ffb45e, #f07f3c); color: #33190a;
+  font-weight: 700; border-color: #ffd9a0; min-width: 190px;
+}
+#keys { font-size: 13px; color: #d9c9a8; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+
+#overlay {
+  position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center;
+  background: rgba(10,11,34,.42);
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  width: min(560px, 92vw); max-height: 88vh; overflow-y: auto; text-align: center;
+  background: linear-gradient(180deg, rgba(34,30,74,.96), rgba(20,20,52,.97));
+  border: 1px solid rgba(255,214,150,.55); border-radius: 22px; padding: 30px 38px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.65);
+}
+#overlay-card h1 { margin: 0 0 4px; font-size: 42px; color: #ffe9c4; }
+#overlay-card h2 { margin: 0 0 10px; font-size: 30px; color: #ffe9c4; }
+#overlay-card p { line-height: 1.55; color: #ecdfc6; }
+#overlay-card .tagline { font-style: italic; color: #ffd9a0; margin-top: 0; }
+#overlay-card .big-fish { font-size: 64px; line-height: 1.1; }
+#overlay-card .stats { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 16px 0; }
+#overlay-card .stat b { display: block; font-size: 24px; color: #ffd97a; }
+#overlay-card .stat span { font-size: 12.5px; text-transform: uppercase; letter-spacing: 1px; color: #cbbd9d; }
+#overlay-card button {
+  font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; margin: 6px 4px 0;
+  background: linear-gradient(180deg, #ffb45e, #f07f3c); color: #33190a;
+  border: 1px solid #ffd9a0; border-radius: 999px; padding: 11px 28px;
+}
+#overlay-card button.ghost { background: transparent; color: #ffe9c4; }
+@media (max-width: 900px) {
+  #panel { width: 270px; } .brand { font-size: 18px; } #keys { display: none; }
+}
